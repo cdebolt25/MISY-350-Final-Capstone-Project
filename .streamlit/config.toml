@@ -1,0 +1,11 @@
+# Warm + teal “community exchange” palette (buttons, sidebar, accents)
+[theme]
+base = "light"
+primaryColor = "#0d9488"
+backgroundColor = "#fffdf7"
+secondaryBackgroundColor = "#e0f7f6"
+textColor = "#134e4a"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"

@@ -1,0 +1,55 @@
+[
+    {
+        "event_id": "EVT-822FF208",
+        "title": "Community Garden Workshop",
+        "datetime": "2026-05-14 18:00",
+        "location": "Community Room 321",
+        "description": "Community Garden Workshop \u2014 A hands-on afternoon for neighbors who want to grow food and flowers together. We\u2019ll walk the garden beds, demo composting and raised-bed basics, swap seed-starting tips, and plan shared tools and supplies so no one has to foot the bill alone. Bring-your-contribution admission: items from our needs list (soil, tools, seedlings, etc.) unlock your digital entry pass. All skill levels welcome; dress for dirt and weather.",
+        "needs": [
+            {
+                "need_id": "NED-3BC5B4E3",
+                "description": "Bags of soil",
+                "quantity_needed": 5,
+                "contributions": []
+            },
+            {
+                "need_id": "NED-F90E1670",
+                "description": "Garden gloves",
+                "quantity_needed": 10,
+                "contributions": [
+                    {
+                        "claim_id": "CLM-D1715C92",
+                        "user_id": "USR-DE29BF04",
+                        "username": "bill321",
+                        "quantity": 5
+                    }
+                ]
+            },
+            {
+                "need_id": "NED-D817B00D",
+                "description": "Mulch bags",
+                "quantity_needed": 3,
+                "contributions": []
+            },
+            {
+                "need_id": "NED-2FF03AE1",
+                "description": "Foldable tables",
+                "quantity_needed": 8,
+                "contributions": []
+            },
+            {
+                "need_id": "NED-91C5CE10",
+                "description": "Trash bags",
+                "quantity_needed": 20,
+                "contributions": [
+                    {
+                        "claim_id": "CLM-6193F0B9",
+                        "user_id": "USR-DE29BF04",
+                        "username": "bill321",
+                        "quantity": 10
+                    }
+                ]
+            }
+        ]
+    }
+]

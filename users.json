@@ -1,0 +1,26 @@
+[
+    {
+        "user_id": "USR-16147B3E",
+        "username": "cdebolt",
+        "password_hash": "9b32950cea51fb5b7dea0c5a5597ff08a3e327647466382e61bcba14f84744ee",
+        "role": "collaborator"
+    },
+    {
+        "user_id": "USR-2CD4CBFA",
+        "username": "architect",
+        "password_hash": "186942b034d517bc4ae9d28b6a94ac3aea8873ba18a6034d56b032e5c91b67f4",
+        "role": "architect"
+    },
+    {
+        "user_id": "USR-ECCCFE8D",
+        "username": "john123",
+        "password_hash": "c342fcbf55b8924ae76c316b9dcdaaa9e7cfb72b1ae2b1827501b6b50997dbc2",
+        "role": "architect"
+    },
+    {
+        "user_id": "USR-DE29BF04",
+        "username": "bill321",
+        "password_hash": "4b25f4835e5d49d3e05e4a01c95fbcca5729a993ee5037dc3bcecc2c7f7c5945",
+        "role": "collaborator"
+    }
+]
