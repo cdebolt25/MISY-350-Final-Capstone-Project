@@ -210,16 +210,56 @@ def openai_reply(
 
 
 def get_api_key_from_secrets() -> Optional[str]:
-    env = os.environ.get("OPENAI_API_KEY")
-    if env and env.strip():
-        return env.strip()
+    """
+    Resolve OpenAI key for local `.streamlit/secrets.toml`, Streamlit Cloud Secrets,
+    or `OPENAI_API_KEY` in the process environment (Cloud may mirror top-level TOML).
+    Supports optional TOML sections, e.g. `[openai]` with `OPENAI_API_KEY = "..."`.
+    """
+
+    def _normalize(val: object) -> Optional[str]:
+        if val is None:
+            return None
+        s = str(val).strip()
+        if not s or s.lower() == "example":
+            return None
+        return s
+
+    env = _normalize(os.environ.get("OPENAI_API_KEY"))
+    if env:
+        return env
+
     try:
         import streamlit as st
+    except ImportError:
+        return None
 
-        if hasattr(st, "secrets") and "OPENAI_API_KEY" in st.secrets:
-            v = st.secrets["OPENAI_API_KEY"]
-            if v:
-                return str(v).strip()
+    if not hasattr(st, "secrets"):
+        return None
+
+    se = st.secrets
+    # Try top-level, then common nested layouts from tutorials / templates.
+    paths: tuple[tuple[str, ...], ...] = (
+        ("OPENAI_API_KEY",),
+        ("openai", "OPENAI_API_KEY"),
+        ("OPENAI", "API_KEY"),
+    )
+    for path in paths:
+        try:
+            cur: Any = se
+            for key in path:
+                cur = cur[key]
+            got = _normalize(cur)
+            if got:
+                return got
+        except Exception:
+            continue
+
+    try:
+        if hasattr(se, "OPENAI_API_KEY"):
+            got = _normalize(getattr(se, "OPENAI_API_KEY"))
+            if got:
+                return got
     except Exception:
         pass
+
     return None

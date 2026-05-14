@@ -22,6 +22,16 @@ If no key is present, the Resource Assistant still answers using the built-in ru
 
 Optional: override the model with environment variable `OPENAI_MODEL` (default `gpt-4o-mini`).
 
+## Streamlit Community Cloud (GitHub deploy)
+
+GitHub does not include `.streamlit/secrets.toml` (gitignored). For the **hosted** app, open [Secrets management](https://docs.streamlit.io/streamlit-community-cloud/deploy-your-app/secrets-management), then **App settings → Secrets**, and paste **plain TOML only** (no Markdown code fences), for example:
+
+```toml
+OPENAI_API_KEY = "sk-..."
+```
+
+Save, then **Reboot** the app if the key is not detected. If you used a TOML section like `[openai]`, put `OPENAI_API_KEY` inside that section; the app checks both layouts.
+
 ## Multi-view navigation (session state)
 
 One entrypoint, **`app.py`**. The sidebar sets `st.session_state.nav_page` (`home`, `architect`, `collaborator`, `ai`) and reruns — same pattern as multipage flows for class demos, without Streamlit’s `pages/` folder (avoids `st.switch_page` path bugs on some Windows setups).

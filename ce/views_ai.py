@@ -20,11 +20,24 @@ def render_ai_page(store: AppStore) -> None:
     with st.container(border=True):
         if not api_key:
             st.info(
-                "Add your API key to **`.streamlit/secrets.toml`** as `OPENAI_API_KEY = \"sk-...\"` "
-                "or set the environment variable `OPENAI_API_KEY`. The assistant still works offline via rules."
+                "No `OPENAI_API_KEY` detected. Locally: add **`.streamlit/secrets.toml`** "
+                "(see `.streamlit/secrets.toml.example`) or set the env var. "
+                "On **Streamlit Community Cloud**: paste the same TOML line in **App settings → Secrets** "
+                "(gitignored files are not on GitHub). The assistant still works offline via rules."
             )
         else:
             st.success("OpenAI is enabled (key detected).")
+
+        with st.expander("Troubleshooting OpenAI on Streamlit Cloud"):
+            st.markdown(
+                """
+1. **Secrets UI:** [Streamlit Cloud secrets](https://docs.streamlit.io/streamlit-community-cloud/deploy-your-app/secrets-management) — paste **plain TOML only** (do not wrap the file in Markdown code fences), e.g.  
+   `OPENAI_API_KEY = "sk-..."`  
+   If you used a section like `[openai]`, use `OPENAI_API_KEY` **inside** that section; this app reads both flat and `[openai]` keys.
+2. **Save** secrets, then **Reboot** the app from the Cloud menu if it does not pick up changes.
+3. If you see **(OpenAI error: …)** after asking a question, the key is loading but the API call failed (billing, model name, or invalid key) — read the message in the warning box.
+"""
+            )
 
         q = st.text_area(
             "Your question",
